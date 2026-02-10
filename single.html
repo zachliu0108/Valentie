@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Be My Valentine</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="card">
+    <!-- 換成你的照片檔名 -->
+    <img class="photo" src="babe.jpg" alt="Valentine Photo">
+
+    <h1>Do you want to be my Valentine?</h1>
+
+    <div class="stage" id="stage">
+      <button id="yes">Yes</button>
+      <button id="no">No</button>
+    </div>
+
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <script>
+    const stage = document.getElementById("stage");
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const msg = document.getElementById("msg");
+
+    function moveNoButton() {
+      const stageRect = stage.getBoundingClientRect();
+
+      const padding = 10;
+      const maxX = stageRect.width - noBtn.offsetWidth - padding;
+      const maxY = stageRect.height - noBtn.offsetHeight - padding;
+
+      const x = padding + Math.random() * Math.max(0, maxX - padding);
+      const y = padding + Math.random() * Math.max(0, maxY - padding);
+
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    }
+
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    }, { passive: false });
+
+    yesBtn.addEventListener("click", () => {
+      msg.textContent = "❤️ Yay! I knew you'd say yes!";
+    });
+
+    moveNoButton();
+  </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+:root {
+  --btn-w: 120px;
+  --btn-h: 52px;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans TC", Arial, sans-serif;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #ff7aa2, #ff4d6d);
+  color: #fff;
+}
+
+.card {
+  width: min(560px, 92vw);
+  padding: 28px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.15);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+  text-align: center;
+  position: relative;
+  backdrop-filter: blur(8px);
+}
+
+/* ✅ 這裡是關鍵：不固定高度，保留原比例 */
+.photo {
+  width: 100%;
+  height: auto;          /* 保留原始寬高比 */
+  display: block;
+  border-radius: 16px;
+  margin-bottom: 18px;
+
+  /* 可選：避免圖片太高把畫面推爆（要的話留著，不要就刪掉下面兩行） */
+  max-height: 42vh;
+  object-fit: contain;   /* 只有在 max-height 生效時，才避免變形 */
+}
+
+h1 {
+  margin: 0 0 22px;
+  font-size: 26px;
+}
+
+.stage {
+  position: relative;
+  height: 180px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+button {
+  width: var(--btn-w);
+  height: var(--btn-h);
+  border: 0;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .08s ease;
+}
+
+#yes {
+  background: #22c55e;
+  color: #06120b;
+}
+
+#yes:active {
+  transform: scale(0.96);
+}
+
+#no {
+  position: absolute;
+  left: calc(50% + 140px);
+  top: calc(50% - var(--btn-h) / 2);
+  background: #ef4444;
+  color: #fff;
+}
+
+.msg {
+  margin-top: 16px;
+  min-height: 24px;
+  font-weight: 700;
+  font-size: 18px;
+}
